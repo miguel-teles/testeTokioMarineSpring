@@ -24,7 +24,7 @@ public class CalculadoraTaxaPorDataService implements CalculadoraTaxaService {
 
         BigDecimal taxa = BigDecimal.ZERO;
         if (!taxaTransferencia.getTaxa().equals(BigDecimal.ZERO)) {
-            taxa = taxa.add(transferencia.getValor().multiply(taxaTransferencia.getTaxa().divide(BigDecimal.valueOf(100), RoundingMode.HALF_UP)));
+            taxa = taxa.add(transferencia.getValor().multiply(taxaTransferencia.getTaxa().divide(BigDecimal.valueOf(100), 4, RoundingMode.HALF_UP)));
         }
         taxa = taxa.add(taxaTransferencia.getValorFixo());
         transferencia.setTaxa(taxa);

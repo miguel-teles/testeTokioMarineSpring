@@ -37,7 +37,7 @@ public class PopulaBanco {
 
         TransferenciaDTO transferencia1 = new TransferenciaDTO(contaMaria.getId(), contaJoao.getId(), BigDecimal.valueOf(100), Utils.addDias(new Date(), 4));
         TransferenciaDTO transferencia2 = new TransferenciaDTO(contaMaria.getId(), contaMiguel.getId(), BigDecimal.valueOf(10), Utils.addDias(new Date(), 13));
-        TransferenciaDTO transferencia3 = new TransferenciaDTO(contaJoao.getId(), contaMiguel.getId(), BigDecimal.valueOf(2000), Utils.addDias(new Date(), 21));
+        TransferenciaDTO transferencia3 = new TransferenciaDTO(contaJoao.getId(), contaMiguel.getId(), BigDecimal.valueOf(2000), Utils.addDias(new Date(), 24));
         transferenciaService.agendar(transferencia1);
         transferenciaService.agendar(transferencia2);
         transferenciaService.agendar(transferencia3);
