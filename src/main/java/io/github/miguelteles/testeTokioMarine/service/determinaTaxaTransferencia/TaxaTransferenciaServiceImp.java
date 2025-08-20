@@ -22,7 +22,7 @@ public class TaxaTransferenciaServiceImp implements  TaxaTransferenciaService {
     @Override
     @Transactional(propagation = Propagation.SUPPORTS)
     public TaxaTransferencia buscarTaxaTransferenciaPorAntecedencia(Transferencia transferencia) {
-        return taxaTransferenciaRepository.findByDiasAntecedencia(Utils.diferencaEmDias(transferencia.getDataTransferencia(), new Date())).
+        return taxaTransferenciaRepository.findByDiasAntecedencia(Utils.diferencaEmDias(transferencia.getDataTransferencia(), transferencia.getDataCriacao())).
                 orElseThrow(() -> new TransferenciaInvalidaException("Data de agendamento é além do permitido"));
     }
 }

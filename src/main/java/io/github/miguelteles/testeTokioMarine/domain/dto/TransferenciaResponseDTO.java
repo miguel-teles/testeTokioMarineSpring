@@ -10,10 +10,11 @@ import java.util.Date;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class TransferenciaListaItemDTO {
+public class TransferenciaResponseDTO {
     private ContaDTO contaOrigem;
     private ContaDTO contaDestino;
-    private BigDecimal valor;
-    private BigDecimal taxa;
+    private Double valor;
+    private Double taxa;
     private Date dataTransferencia;
+    private Date dataCriacao;
 }

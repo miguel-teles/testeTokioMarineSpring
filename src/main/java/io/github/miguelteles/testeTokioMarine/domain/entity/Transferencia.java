@@ -1,8 +1,7 @@
 package io.github.miguelteles.testeTokioMarine.domain.entity;
 
 import io.github.miguelteles.testeTokioMarine.domain.dto.ContaDTO;
-import io.github.miguelteles.testeTokioMarine.domain.dto.TransferenciaDTO;
-import io.github.miguelteles.testeTokioMarine.domain.dto.TransferenciaListaItemDTO;
+import io.github.miguelteles.testeTokioMarine.domain.dto.TransferenciaResponseDTO;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.CreatedDate;
@@ -10,6 +9,7 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import javax.persistence.*;
 import java.math.BigDecimal;
+import java.text.DecimalFormat;
 import java.util.Date;
 
 
@@ -53,13 +53,15 @@ public class Transferencia {
         this.contaDestino = contaDestino;
         this.valor = valor;
         this.dataTransferencia = dataTransferencia;
+        this.dataCriacao = new Date();
     }
 
-    public TransferenciaListaItemDTO toTransferenciaListaItemDTO() {
-        return new TransferenciaListaItemDTO(new ContaDTO(this.contaOrigem),
+    public TransferenciaResponseDTO toTransferenciaResponseDTO() {
+        return new TransferenciaResponseDTO(new ContaDTO(this.contaOrigem),
                 new ContaDTO(this.contaDestino),
-                this.valor,
-                this.taxa,
-                this.dataTransferencia);
+                this.valor.doubleValue(),
+                this.taxa.doubleValue(),
+                this.dataTransferencia,
+                this.dataCriacao);
     }
 }

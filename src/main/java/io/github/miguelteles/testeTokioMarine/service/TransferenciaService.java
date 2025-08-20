@@ -1,7 +1,7 @@
 package io.github.miguelteles.testeTokioMarine.service;
 
 import io.github.miguelteles.testeTokioMarine.domain.dto.TransferenciaDTO;
-import io.github.miguelteles.testeTokioMarine.domain.dto.TransferenciaListaItemDTO;
+import io.github.miguelteles.testeTokioMarine.domain.dto.TransferenciaResponseDTO;
 import io.github.miguelteles.testeTokioMarine.domain.entity.Conta;
 import io.github.miguelteles.testeTokioMarine.domain.entity.Transferencia;
 import io.github.miguelteles.testeTokioMarine.exceptions.ContaInvalidaException;
@@ -23,7 +23,7 @@ public class TransferenciaService {
     private final CalculadoraTaxaService calculadoraTaxaService;
 
     @Transactional
-    public void agendar(TransferenciaDTO transferenciaDTO) {
+    public TransferenciaResponseDTO agendar(TransferenciaDTO transferenciaDTO) {
         Conta contaOrigem = contaService.buscaPorId(transferenciaDTO.getContaOrigem())
                 .orElseThrow(() -> new ContaInvalidaException(transferenciaDTO.getContaOrigem()));
         Conta contaDestino = contaService.buscaPorId(transferenciaDTO.getContaDestino())
@@ -33,11 +33,13 @@ public class TransferenciaService {
         calculadoraTaxaService.aplicarTaxa(transferencia);
         
         transferenciaRepository.save(transferencia);
+
+        return transferencia.toTransferenciaResponseDTO();
     }
 
-    public List<TransferenciaListaItemDTO> listar() {
+    public List<TransferenciaResponseDTO> listar() {
         return transferenciaRepository.findAllWithConta().stream()
-                .map(Transferencia::toTransferenciaListaItemDTO)
+                .map(Transferencia::toTransferenciaResponseDTO)
                 .collect(Collectors.toList());
     }
 }
