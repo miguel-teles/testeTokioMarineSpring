@@ -10,8 +10,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Date;
-
 @Service
 @RequiredArgsConstructor
 //criei uma interface aqui para caso esta classe pegue as informações das TaxaTransferência de outra maneira, como via um WebService ou outro jeito
