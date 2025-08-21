@@ -4,6 +4,13 @@ Este projeto contém as soluções dos pontos levantados na avaliação prática
 
 ## Overview
 
+### Como logar:
+
+As contas criadas na classe PopulaBanco ao iniciar a aplicação cria três contas, elas são:
+- login: miguel, senha: 1234
+- login: joao, senha: 1234
+- login: maria, senha 1234
+
 ### Requisitos
 
 Alguns pontos do enunciado não estavam totalmente claros. Para agilizar a entrega, defini suposições de negócio que descrevo abaixo.
