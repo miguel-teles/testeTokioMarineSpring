@@ -1,5 +1,6 @@
 package io.github.miguelteles.testeTokioMarine.service;
 
+import io.github.miguelteles.testeTokioMarine.domain.dto.SimularTaxaDTO;
 import io.github.miguelteles.testeTokioMarine.domain.dto.TransferenciaDTO;
 import io.github.miguelteles.testeTokioMarine.domain.dto.TransferenciaResponseDTO;
 import io.github.miguelteles.testeTokioMarine.domain.entity.Conta;
@@ -39,8 +40,8 @@ public class TransferenciaService {
         return transferencia.toTransferenciaResponseDTO();
     }
 
-    public TransferenciaResponseDTO simulacao(TransferenciaDTO transferenciaDTO) {
-        Transferencia transferencia = new Transferencia(contaService.getContaLogada(), null, transferenciaDTO.getValor(), transferenciaDTO.getDataTransferencia());
+    public TransferenciaResponseDTO simulacao(SimularTaxaDTO simularTaxaDTO) {
+        Transferencia transferencia = new Transferencia(contaService.getContaLogada(), null, simularTaxaDTO.getValor(), simularTaxaDTO.getDataTransferencia());
         calculadoraTaxaService.aplicarTaxa(transferencia);
         return transferencia.toTransferenciaResponseDTO();
     }

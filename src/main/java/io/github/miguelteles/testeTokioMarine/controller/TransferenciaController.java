@@ -1,5 +1,6 @@
 package io.github.miguelteles.testeTokioMarine.controller;
 
+import io.github.miguelteles.testeTokioMarine.domain.dto.SimularTaxaDTO;
 import io.github.miguelteles.testeTokioMarine.domain.dto.TransferenciaDTO;
 import io.github.miguelteles.testeTokioMarine.domain.dto.TransferenciaResponseDTO;
 import io.github.miguelteles.testeTokioMarine.service.TransferenciaService;
@@ -24,8 +25,8 @@ public class TransferenciaController {
 
     @PostMapping
     @RequestMapping("/simulacao")
-    public ResponseEntity<TransferenciaResponseDTO> simular(@RequestBody @Valid TransferenciaDTO transferenciaDTO) {
-        return ResponseEntity.ok(transferenciaService.simulacao(transferenciaDTO));
+    public ResponseEntity<TransferenciaResponseDTO> simular(@RequestBody @Valid SimularTaxaDTO simularTaxaDTO) {
+        return ResponseEntity.ok(transferenciaService.simulacao(simularTaxaDTO));
     }
 
     @GetMapping

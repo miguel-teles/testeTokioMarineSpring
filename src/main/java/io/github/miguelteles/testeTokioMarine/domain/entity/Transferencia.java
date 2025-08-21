@@ -57,11 +57,27 @@ public class Transferencia {
     }
 
     public TransferenciaResponseDTO toTransferenciaResponseDTO() {
-        return new TransferenciaResponseDTO(new ContaDTO(this.contaOrigem),
-                new ContaDTO(this.contaDestino),
+        return new TransferenciaResponseDTO(determinaContaOrigemDTO(),
+                determinaContaDestinoDTO(),
                 this.valor.doubleValue(),
                 this.taxa.doubleValue(),
                 this.dataTransferencia,
                 this.dataCriacao);
+    }
+
+    private ContaDTO determinaContaDestinoDTO() {
+        ContaDTO contaDestino = null;
+        if (this.contaDestino != null) {
+            contaDestino = new ContaDTO(this.contaDestino);
+        }
+        return contaDestino;
+    }
+
+    private ContaDTO determinaContaOrigemDTO() {
+        ContaDTO contaOrigem = null;
+        if (this.contaOrigem != null) {
+            contaOrigem = new ContaDTO(this.contaOrigem);
+        }
+        return contaOrigem;
     }
 }
