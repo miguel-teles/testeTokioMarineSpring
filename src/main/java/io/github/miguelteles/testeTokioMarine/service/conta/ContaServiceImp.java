@@ -1,4 +1,4 @@
-package io.github.miguelteles.testeTokioMarine.service;
+package io.github.miguelteles.testeTokioMarine.service.conta;
 
 import io.github.miguelteles.testeTokioMarine.domain.dto.ContaDTO;
 import io.github.miguelteles.testeTokioMarine.domain.entity.Conta;
@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
-public class ContaService {
+public class ContaServiceImp implements ContaService{
 
     private final ContaRepository contaRepository;
 

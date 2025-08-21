@@ -3,7 +3,7 @@ package io.github.miguelteles.testeTokioMarine.controller;
 import io.github.miguelteles.testeTokioMarine.domain.dto.SimularTaxaDTO;
 import io.github.miguelteles.testeTokioMarine.domain.dto.TransferenciaDTO;
 import io.github.miguelteles.testeTokioMarine.domain.dto.TransferenciaResponseDTO;
-import io.github.miguelteles.testeTokioMarine.service.TransferenciaService;
+import io.github.miguelteles.testeTokioMarine.service.transferencia.TransferenciaService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

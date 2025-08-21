@@ -22,18 +22,11 @@ import javax.validation.Valid;
 @RequiredArgsConstructor
 public class LoginController {
 
-    private final AuthenticationManager authenticationManager;
-    private final TokenService tokenService;
     private final LoginService loginService;
 
     @PostMapping
     public ResponseEntity<LoginRSDTO> logar(@RequestBody @Valid LoginRQDTO loginRqDTO) {
-        loginService.validarUsuario(loginRqDTO);
-        UsernamePasswordAuthenticationToken usernamePassword = new UsernamePasswordAuthenticationToken(loginRqDTO.getLogin(), loginRqDTO.getSenha());
-        Authentication authenticate = this.authenticationManager.authenticate(usernamePassword);
-        LoginRSDTO loginRS = tokenService.gerarToken((Conta) authenticate.getPrincipal());
-
-        return ResponseEntity.ok(loginRS);
+        return ResponseEntity.ok(loginService.validarUsuario(loginRqDTO));
     }
 
 }

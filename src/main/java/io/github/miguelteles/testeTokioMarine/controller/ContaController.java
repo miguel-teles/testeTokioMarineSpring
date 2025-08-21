@@ -1,7 +1,8 @@
 package io.github.miguelteles.testeTokioMarine.controller;
 
 import io.github.miguelteles.testeTokioMarine.domain.dto.ContaDTO;
-import io.github.miguelteles.testeTokioMarine.service.ContaService;
+import io.github.miguelteles.testeTokioMarine.service.conta.ContaService;
+import io.github.miguelteles.testeTokioMarine.service.conta.ContaServiceImp;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

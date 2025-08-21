@@ -2,23 +2,16 @@ package io.github.miguelteles.testeTokioMarine;
 
 import io.github.miguelteles.testeTokioMarine.controller.LoginController;
 import io.github.miguelteles.testeTokioMarine.controller.TransferenciaController;
-import io.github.miguelteles.testeTokioMarine.domain.dto.LoginRQDTO;
-import io.github.miguelteles.testeTokioMarine.domain.dto.LoginRSDTO;
-import io.github.miguelteles.testeTokioMarine.domain.dto.TransferenciaDTO;
 import io.github.miguelteles.testeTokioMarine.domain.entity.Conta;
 import io.github.miguelteles.testeTokioMarine.domain.entity.TaxaTransferencia;
 import io.github.miguelteles.testeTokioMarine.repository.ContaRepository;
 import io.github.miguelteles.testeTokioMarine.repository.TaxaTransferenciaRepository;
-import io.github.miguelteles.testeTokioMarine.service.TransferenciaService;
-import io.github.miguelteles.testeTokioMarine.utils.Utils;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.PostConstruct;
 import java.math.BigDecimal;
-import java.util.Date;
 import java.util.List;
 
 @Component
