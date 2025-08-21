@@ -37,7 +37,7 @@ Para mim não ficou muito claro qual seria a lógica, então decidi que seria a 
 ### Camadas das classes
 
 Este projeto está separado em três camadas principais:
-- **Controller** - Controllers REST e ExceptionHandler: Responsáveis pela entrada das requisições e tratamento de respostas HTTP;
+- **Controller** - Controllers REST e ExceptionHandler: Responsáveis pela entrada das requisições e tratamento de respostas HTTP (detalhes dos endpoints disponibilizados na [collection do postmen](tokio%20marine%20desafio.postman_collection.json);
 - **Service** - Services e Validators: Responsável por aplicar regras de negócio;
 - **Repository**: Responsável pela execução de queries no banco de dados.
 
