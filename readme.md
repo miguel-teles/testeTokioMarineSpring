@@ -6,9 +6,7 @@ Este projeto contém as soluções dos pontos levantados na avaliação prática
 
 ### Requisitos
 
-Com base nos trechos a seguir, tomei algumas decisões que julguei fazer sentido neste cenário.
-
-**Tomei essas decisões eu mesmo para agilizar a resolução deste teste e porque achei melhor não fazer várias perguntas de negócio sobre requisitos hipotéticos**.
+Alguns pontos do enunciado não estavam totalmente claros. Para agilizar a entrega, defini suposições de negócio que descrevo abaixo.
 
 #### 1. Lógica de login
 > "O usuário deve poder agendar uma transferência financeira com as seguintes informações:
@@ -41,7 +39,7 @@ Para mim não ficou muito claro qual seria a lógica, então decidi que seria a 
 Este projeto está separado em três camadas principais:
 - **Controller** - Controllers REST e ExceptionHandler: Responsáveis pela entrada das requisições e tratamento de respostas HTTP;
 - **Service** - Services e Validators: Responsável por aplicar regras de negócio;
-- **Repository**: Responsável pela execução de querys no banco de dados.
+- **Repository**: Responsável pela execução de queries no banco de dados.
 
 
 Todas as classes da camada Service possuem interfaces. As interfaces foram criadas para seguir os princípios SOLID, mais especificamente o princípio D (Dependency Inversion Principle).
@@ -53,7 +51,7 @@ Exemplo:
 
 ### Tecnologias utilizadas:
 - **Java**: versão 11;
-- **Springboot**;
+- **Spring Boot**;
     - **Data JPA**: Utilizado para manipulação do banco de dados;
     - **Security**: Utilizado como camada de segurança com autenticação através de um endpoint de login (/login);
     - **Web**: Utilizado porque o back-end fornece endpoints ao front-end;
