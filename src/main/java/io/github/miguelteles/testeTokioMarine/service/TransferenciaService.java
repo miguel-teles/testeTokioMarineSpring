@@ -8,6 +8,7 @@ import io.github.miguelteles.testeTokioMarine.exceptions.ContaInvalidaException;
 import io.github.miguelteles.testeTokioMarine.repository.TransferenciaRepository;
 import io.github.miguelteles.testeTokioMarine.service.calculadoraTaxa.CalculadoraTaxaService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,8 +25,7 @@ public class TransferenciaService {
 
     @Transactional
     public TransferenciaResponseDTO agendar(TransferenciaDTO transferenciaDTO) {
-        Conta contaOrigem = contaService.buscaPorId(transferenciaDTO.getContaOrigem())
-                .orElseThrow(() -> new ContaInvalidaException(transferenciaDTO.getContaOrigem()));
+        Conta contaOrigem = getContaLogada();
         Conta contaDestino = contaService.buscaPorId(transferenciaDTO.getContaDestino())
                 .orElseThrow(() -> new ContaInvalidaException(transferenciaDTO.getContaDestino()));
 
@@ -35,6 +35,10 @@ public class TransferenciaService {
         transferenciaRepository.save(transferencia);
 
         return transferencia.toTransferenciaResponseDTO();
+    }
+
+    private Conta getContaLogada() {
+        return (Conta) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
     }
 
     public List<TransferenciaResponseDTO> listar() {

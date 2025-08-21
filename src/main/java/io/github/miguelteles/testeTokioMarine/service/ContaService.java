@@ -24,12 +24,4 @@ public class ContaService {
         return contaRepository.findById(id);
     }
 
-    //TODO: tirar isso
-    public List<ContaDTO> buscarTodos() {
-        return contaRepository.findAll().stream()
-                .map(c->new ContaDTO(c.getId(), c.getNome()))
-                .collect(Collectors.toList());
-    }
-
-
 }

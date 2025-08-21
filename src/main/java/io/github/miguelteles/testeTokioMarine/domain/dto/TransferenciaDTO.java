@@ -16,8 +16,6 @@ import java.util.Date;
 public class TransferenciaDTO {
 
     @NotNull(message = "Campo obrigatório")
-    private Long contaOrigem;
-    @NotNull(message = "Campo obrigatório")
     private Long contaDestino;
     @NotNull(message = "Campo obrigatório")
     @MaiorQueZero

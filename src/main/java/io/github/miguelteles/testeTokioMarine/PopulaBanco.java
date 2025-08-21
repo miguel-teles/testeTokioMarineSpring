@@ -1,5 +1,9 @@
 package io.github.miguelteles.testeTokioMarine;
 
+import io.github.miguelteles.testeTokioMarine.controller.LoginController;
+import io.github.miguelteles.testeTokioMarine.controller.TransferenciaController;
+import io.github.miguelteles.testeTokioMarine.domain.dto.LoginRQDTO;
+import io.github.miguelteles.testeTokioMarine.domain.dto.LoginRSDTO;
 import io.github.miguelteles.testeTokioMarine.domain.dto.TransferenciaDTO;
 import io.github.miguelteles.testeTokioMarine.domain.entity.Conta;
 import io.github.miguelteles.testeTokioMarine.domain.entity.TaxaTransferencia;
@@ -8,6 +12,7 @@ import io.github.miguelteles.testeTokioMarine.repository.TaxaTransferenciaReposi
 import io.github.miguelteles.testeTokioMarine.service.TransferenciaService;
 import io.github.miguelteles.testeTokioMarine.utils.Utils;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,9 +25,10 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PopulaBanco {
 
-    private final TransferenciaService transferenciaService;
+    private final TransferenciaController transferenciaController;
     private final ContaRepository contaRepository;
     private final TaxaTransferenciaRepository taxaTransferenciaRepository;
+    private final LoginController loginController;
 
     @PostConstruct
     @Transactional
@@ -34,13 +40,6 @@ public class PopulaBanco {
         Conta contaMaria = new Conta("Maria", "maria", new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder().encode("1234"));
 
         contaRepository.saveAll(List.of(contaMiguel, contaJoao, contaMaria));
-
-        TransferenciaDTO transferencia1 = new TransferenciaDTO(contaMaria.getId(), contaJoao.getId(), BigDecimal.valueOf(100), Utils.addDias(new Date(), 4));
-        TransferenciaDTO transferencia2 = new TransferenciaDTO(contaMaria.getId(), contaMiguel.getId(), BigDecimal.valueOf(10), Utils.addDias(new Date(), 13));
-        TransferenciaDTO transferencia3 = new TransferenciaDTO(contaJoao.getId(), contaMiguel.getId(), BigDecimal.valueOf(2000), Utils.addDias(new Date(), 24));
-        transferenciaService.agendar(transferencia1);
-        transferenciaService.agendar(transferencia2);
-        transferenciaService.agendar(transferencia3);
     }
 
     @Transactional
