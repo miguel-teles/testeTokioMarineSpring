@@ -27,7 +27,7 @@ public class TransferenciaService {
 
     @Transactional
     public TransferenciaResponseDTO agendar(TransferenciaDTO transferenciaDTO) {
-        Conta contaOrigem = getContaLogada();
+        Conta contaOrigem = contaService.getContaLogada();
         Conta contaDestino = contaService.buscaPorId(transferenciaDTO.getContaDestino())
                 .orElseThrow(() -> new ContaInvalidaException(transferenciaDTO.getContaDestino()));
 
@@ -39,12 +39,8 @@ public class TransferenciaService {
         return transferencia.toTransferenciaResponseDTO();
     }
 
-    private Conta getContaLogada() {
-        return (Conta) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-    }
-
     public List<TransferenciaResponseDTO> listar() {
-        return transferenciaRepository.findAllByContaWithConta(getContaLogada().getId()).stream()
+        return transferenciaRepository.findAllByContaWithConta(contaService.getContaLogada().getId()).stream()
                 .map(Transferencia::toTransferenciaResponseDTO)
                 .collect(Collectors.toList());
     }
