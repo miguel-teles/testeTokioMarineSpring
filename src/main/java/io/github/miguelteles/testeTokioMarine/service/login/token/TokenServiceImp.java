@@ -21,15 +21,16 @@ public class TokenServiceImp implements TokenService {
 
     private Algorithm algorithm;
 
-    public LoginRSDTO gerarToken(Conta usuario) {
+    public LoginRSDTO gerarToken(Conta conta) {
         try {
             Integer EXPIRES_IN_SECONDS = 3600;
             return new LoginRSDTO(JWT.create()
                     .withIssuer("xquote-back")
-                    .withSubject(usuario.getLogin())
+                    .withSubject(conta.getLogin())
                     .withExpiresAt(definirExpiracaoToken(EXPIRES_IN_SECONDS))
                     .sign(algorithm),
-                    EXPIRES_IN_SECONDS);
+                    EXPIRES_IN_SECONDS,
+                    conta.toDTO());
         } catch (JWTCreationException ex) {
             throw new RuntimeException("Erro ao criar token", ex); //dps melhorar essa exception
         }

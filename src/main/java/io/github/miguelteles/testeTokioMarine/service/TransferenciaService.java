@@ -7,6 +7,7 @@ import io.github.miguelteles.testeTokioMarine.domain.entity.Transferencia;
 import io.github.miguelteles.testeTokioMarine.exceptions.ContaInvalidaException;
 import io.github.miguelteles.testeTokioMarine.repository.TransferenciaRepository;
 import io.github.miguelteles.testeTokioMarine.service.calculadoraTaxa.CalculadoraTaxaService;
+import io.github.miguelteles.testeTokioMarine.validators.transferencia.TransferenciaValidator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -22,6 +23,7 @@ public class TransferenciaService {
     private final TransferenciaRepository transferenciaRepository;
     private final ContaService contaService;
     private final CalculadoraTaxaService calculadoraTaxaService;
+    private final TransferenciaValidator transferenciaValidator;
 
     @Transactional
     public TransferenciaResponseDTO agendar(TransferenciaDTO transferenciaDTO) {
@@ -31,7 +33,7 @@ public class TransferenciaService {
 
         Transferencia transferencia = new Transferencia(contaOrigem, contaDestino, transferenciaDTO.getValor(), transferenciaDTO.getDataTransferencia());
         calculadoraTaxaService.aplicarTaxa(transferencia);
-        
+        transferenciaValidator.validaTransacao(transferencia, transferenciaDTO);
         transferenciaRepository.save(transferencia);
 
         return transferencia.toTransferenciaResponseDTO();
@@ -42,7 +44,7 @@ public class TransferenciaService {
     }
 
     public List<TransferenciaResponseDTO> listar() {
-        return transferenciaRepository.findAllWithConta().stream()
+        return transferenciaRepository.findAllByContaWithConta(getContaLogada().getId()).stream()
                 .map(Transferencia::toTransferenciaResponseDTO)
                 .collect(Collectors.toList());
     }

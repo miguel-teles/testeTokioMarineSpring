@@ -9,7 +9,6 @@ import java.util.List;
 
 public interface TransferenciaRepository extends JpaRepository<Transferencia, Long> {
     @Query("SELECT t FROM Transferencia t " +
-            "JOIN FETCH t.contaOrigem " +
-            "JOIN FETCH t.contaDestino ")
-    List<Transferencia> findAllWithConta();
+            "WHERE t.contaOrigem.id=?1")
+    List<Transferencia> findAllByContaWithConta(Long contaId);
 }

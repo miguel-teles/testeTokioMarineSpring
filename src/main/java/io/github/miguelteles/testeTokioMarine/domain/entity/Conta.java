@@ -1,5 +1,6 @@
 package io.github.miguelteles.testeTokioMarine.domain.entity;
 
+import io.github.miguelteles.testeTokioMarine.domain.dto.ContaDTO;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
@@ -26,6 +27,10 @@ public class Conta implements UserDetails {
         this.nome = nome;
         this.login = login;
         this.senha = senha;
+    }
+
+    public ContaDTO toDTO() {
+        return new ContaDTO(id, nome);
     }
 
     @Override
