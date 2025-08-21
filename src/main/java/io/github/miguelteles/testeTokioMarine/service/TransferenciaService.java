@@ -13,6 +13,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.validation.Valid;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -27,15 +28,20 @@ public class TransferenciaService {
 
     @Transactional
     public TransferenciaResponseDTO agendar(TransferenciaDTO transferenciaDTO) {
-        Conta contaOrigem = contaService.getContaLogada();
         Conta contaDestino = contaService.buscaPorId(transferenciaDTO.getContaDestino())
                 .orElseThrow(() -> new ContaInvalidaException(transferenciaDTO.getContaDestino()));
 
-        Transferencia transferencia = new Transferencia(contaOrigem, contaDestino, transferenciaDTO.getValor(), transferenciaDTO.getDataTransferencia());
+        Transferencia transferencia = new Transferencia(contaService.getContaLogada(), contaDestino, transferenciaDTO.getValor(), transferenciaDTO.getDataTransferencia());
         calculadoraTaxaService.aplicarTaxa(transferencia);
         transferenciaValidator.validaTransacao(transferencia, transferenciaDTO);
         transferenciaRepository.save(transferencia);
 
+        return transferencia.toTransferenciaResponseDTO();
+    }
+
+    public TransferenciaResponseDTO simulacao(TransferenciaDTO transferenciaDTO) {
+        Transferencia transferencia = new Transferencia(contaService.getContaLogada(), null, transferenciaDTO.getValor(), transferenciaDTO.getDataTransferencia());
+        calculadoraTaxaService.aplicarTaxa(transferencia);
         return transferencia.toTransferenciaResponseDTO();
     }
 

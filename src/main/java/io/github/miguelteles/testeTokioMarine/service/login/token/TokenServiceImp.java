@@ -4,8 +4,10 @@ import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTCreationException;
 import com.auth0.jwt.exceptions.JWTVerificationException;
+import com.auth0.jwt.exceptions.TokenExpiredException;
 import io.github.miguelteles.testeTokioMarine.domain.dto.LoginRSDTO;
 import io.github.miguelteles.testeTokioMarine.domain.entity.Conta;
+import io.github.miguelteles.testeTokioMarine.exceptions.LoginException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -47,6 +49,8 @@ public class TokenServiceImp implements TokenService {
                     .build()
                     .verify(token)
                     .getSubject();
+        } catch (TokenExpiredException ex) {
+            throw ex;
         } catch (JWTVerificationException ex) {
             return "";
         }
@@ -56,7 +60,8 @@ public class TokenServiceImp implements TokenService {
         return LocalDateTime.now().toInstant(ZoneOffset.of("-03:00")).plusSeconds(expiracaoIn);
     }
 
-    @PostConstruct //postConstruct porque se não o @Value fica nulo caso monte o algorith antes de o spring injetar o valor
+    @PostConstruct
+    //postConstruct porque se não o @Value fica nulo caso monte o algorith antes de o spring injetar o valor
     public Algorithm getAlgorithm() {
         if (this.algorithm == null) {
             this.algorithm = Algorithm.HMAC256(secret);

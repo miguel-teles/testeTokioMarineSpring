@@ -22,6 +22,12 @@ public class TransferenciaController {
         return ResponseEntity.ok(transferenciaService.agendar(transferenciaDTO));
     }
 
+    @PostMapping
+    @RequestMapping("/simulacao")
+    public ResponseEntity<TransferenciaResponseDTO> simular(@RequestBody @Valid TransferenciaDTO transferenciaDTO) {
+        return ResponseEntity.ok(transferenciaService.simulacao(transferenciaDTO));
+    }
+
     @GetMapping
     public ResponseEntity<List<TransferenciaResponseDTO>> listarTransferencias() {
         return ResponseEntity.ok(transferenciaService.listar());
