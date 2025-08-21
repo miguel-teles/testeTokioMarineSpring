@@ -29,9 +29,9 @@ public class PopulaBanco {
     public void postConstruct() {
         populaTaxaTransferencia();
 
-        Conta contaMiguel = new Conta("Miguel");
-        Conta contaJoao = new Conta("João");
-        Conta contaMaria = new Conta("Maria");
+        Conta contaMiguel = new Conta("Miguel", "miguel", new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder().encode("1234"));
+        Conta contaJoao = new Conta("João", "joao", new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder().encode("1234"));
+        Conta contaMaria = new Conta("Maria", "maria", new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder().encode("1234"));
 
         contaRepository.saveAll(List.of(contaMiguel, contaJoao, contaMaria));
 

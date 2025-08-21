@@ -1,7 +1,9 @@
 create table conta
 (
     id            integer not null primary key,
-    nome_completo varchar(50)
+    nome_completo varchar(50),
+    login varchar(20),
+    senha varchar(200)
 );
 
 create table transferencia

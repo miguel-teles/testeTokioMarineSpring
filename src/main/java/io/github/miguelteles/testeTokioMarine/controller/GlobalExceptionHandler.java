@@ -4,7 +4,10 @@ import io.github.miguelteles.testeTokioMarine.domain.dto.ErroCampoDTO;
 import io.github.miguelteles.testeTokioMarine.domain.dto.ErroRespostaDTO;
 import io.github.miguelteles.testeTokioMarine.exceptions.ContaInvalidaException;
 import io.github.miguelteles.testeTokioMarine.exceptions.TransferenciaInvalidaException;
+import io.github.miguelteles.testeTokioMarine.exceptions.UsuarioNaoEncontradoException;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -41,6 +44,21 @@ public class GlobalExceptionHandler {
     public ErroRespostaDTO handleTransferenciaInvalidaException(TransferenciaInvalidaException e) {
         return new ErroRespostaDTO(HttpStatus.BAD_REQUEST.value(),
                 e.getMessage());
+    }
+
+    @ExceptionHandler(UsuarioNaoEncontradoException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErroRespostaDTO handleUsuarioNaoEncontradoException(UsuarioNaoEncontradoException e) {
+        return new ErroRespostaDTO(HttpStatus.BAD_REQUEST.value(),
+                e.getMessage());
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public ErroRespostaDTO handleBadCredentialsException(BadCredentialsException ex) {
+        return new ErroRespostaDTO(HttpStatus.UNAUTHORIZED.value(),
+                "Usuário e/ou senha incorreto(s)",
+                null);
     }
 
     @ExceptionHandler(Exception.class)
