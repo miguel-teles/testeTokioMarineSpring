@@ -10,12 +10,15 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.text.DecimalFormat;
 
 @Service
 @RequiredArgsConstructor
 public class CalculadoraTaxaPorDataService implements CalculadoraTaxaService {
 
     private final TaxaTransferenciaService taxaTransferenciaService;
+    private final DecimalFormat decimalFormat = new DecimalFormat("#.00");
+
 
     @Override
     @Transactional(propagation = Propagation.SUPPORTS)
@@ -24,7 +27,9 @@ public class CalculadoraTaxaPorDataService implements CalculadoraTaxaService {
 
         BigDecimal taxa = BigDecimal.ZERO;
         if (!taxaTransferencia.getTaxa().equals(BigDecimal.ZERO)) {
-            taxa = taxa.add(transferencia.getValor().multiply(taxaTransferencia.getTaxa().divide(BigDecimal.valueOf(100), 4, RoundingMode.HALF_UP)));
+            BigDecimal taxaCalculada = transferencia.getValor().multiply(taxaTransferencia.getTaxa().divide(BigDecimal.valueOf(100), 4, RoundingMode.HALF_UP));
+            double taxaArredondada = Math.round(taxaCalculada.multiply(BigDecimal.valueOf(100.0)).doubleValue()) / 100.0;
+            taxa = taxa.add(BigDecimal.valueOf(taxaArredondada));
         }
         taxa = taxa.add(taxaTransferencia.getValorFixo());
         transferencia.setTaxa(taxa);
